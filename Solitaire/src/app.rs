@@ -104,10 +104,12 @@ pub fn create_main_view() -> Ref<Control> {
 }
 #[cfg(feature = "desktop")]
 pub fn run() -> std::process::ExitCode {
+    use ferroui_progpu::ProGpuApplicationExtensions;
     let args: Vec<_> = std::env::args().skip(1).collect();
     std::process::ExitCode::from(
         AppBuilder::configure::<App>()
             .use_platform_detect()
+            .use_progpu()
             .start_with_classic_desktop_lifetime(&args) as u8,
     )
 }

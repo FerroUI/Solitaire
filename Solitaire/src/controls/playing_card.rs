@@ -2,7 +2,7 @@
 use crate::view_models::presentation::CARD_TRANSITION_MS;
 use crate::{controls::tray_container::brush, models};
 use ferroui::base::animation::{
-    DoubleTransition, IntegerTransition, TimeSpan, Transitions,
+    DoubleTransition, IntegerTransition, SignedDuration, Transitions,
     easings::{CubicEaseInOut, Easing, SplineEasing},
 };
 use ferroui::controls::Canvas;
@@ -33,7 +33,7 @@ ferro_impl_classes!(PlayingCard: FerroObjectImpl, StyledElementImpl, VisualImpl,
 impl PlayingCard {
     pub fn new(card: models::PlayingCard, artwork: &ResourceDictionary) -> Ref<Self> {
         let motion = Transitions::new();
-        let duration = TimeSpan::from_milliseconds(CARD_TRANSITION_MS as f64);
+        let duration = SignedDuration::from_milliseconds(CARD_TRANSITION_MS as f64);
         for property in [
             Canvas::left_property().as_property(),
             Canvas::top_property().as_property(),
