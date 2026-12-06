@@ -3,7 +3,7 @@ use ferro_solitaire::{app::App, models::*, view_models::*, views::casino_view::C
 use ferroui::{
     base::{
         PixelSize, Point,
-        animation::{IClock, PlayState, TimeSpan},
+        animation::{IClock, PlayState, SignedDuration},
         media::imaging::{BitmapEncoderOptions, RenderTargetBitmap},
         reactive::{IDisposable, IObservable, IObserver, LightweightSubject},
         threading::Dispatcher,
@@ -20,7 +20,7 @@ use std::{
 };
 struct FrameClock {
     time: Cell<f64>,
-    subject: LightweightSubject<TimeSpan>,
+    subject: LightweightSubject<SignedDuration>,
     state: Cell<PlayState>,
 }
 impl FrameClock {
@@ -34,11 +34,11 @@ impl FrameClock {
     fn advance(&self, ms: f64) {
         self.time.set(self.time.get() + ms);
         self.subject
-            .on_next(TimeSpan::from_milliseconds(self.time.get()));
+            .on_next(SignedDuration::from_milliseconds(self.time.get()));
     }
 }
-impl IObservable<TimeSpan> for FrameClock {
-    fn subscribe(&self, observer: Rc<dyn IObserver<TimeSpan>>) -> Rc<dyn IDisposable> {
+impl IObservable<SignedDuration> for FrameClock {
+    fn subscribe(&self, observer: Rc<dyn IObserver<SignedDuration>>) -> Rc<dyn IDisposable> {
         self.subject.subscribe(observer)
     }
 }
